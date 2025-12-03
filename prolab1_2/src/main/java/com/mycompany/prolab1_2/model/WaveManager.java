@@ -41,9 +41,16 @@ public class WaveManager {
         }
     }
 
+    /**
+     * Ekranda gösterilecek dalga numarası.
+     * Tüm dalgalar bittiyse bile en fazla toplam dalga sayısını döndürür.
+     */
     public int getCurrentWaveNumber() {
-        // Kullanıcıya gösterirken 1'den başlatmak için +1
-        return currentWaveIndex + 1;
+        int total = waves.size();
+        if (currentWaveIndex >= total) {
+            return total;
+        }
+        return currentWaveIndex + 1; // 0 tabanlı index → 1 tabanlı gösterim
     }
 
     public int getTotalWaveCount() {

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.prolab1_2.model;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -17,7 +18,7 @@ public class GameEngine {
 
     public static final double PATH_START_X = 0;
     public static final double PATH_START_Y = 300;
-    public static final double PATH_END_X = 800;
+    public static final double PATH_END_X = 800; // üs çizimini kolaylaştırmak için
 
     private final List<Enemy> enemies;
     private final List<Tower> towers;
@@ -28,6 +29,12 @@ public class GameEngine {
     private boolean playerWon;
 
     private final DefenseLogger logger = DefenseLogger.getInstance();
+    
+    /** Oyun başladığından beri geçen toplam süre (saniye). */
+    private double timeSinceStart = 0.0;
+
+    /** Dalga logunun en son yazıldığı an (saniye). */
+    private double lastWaveLogTime = 0.0;
 
     public GameEngine() {
         this.enemies = new ArrayList<>();
@@ -67,15 +74,22 @@ public class GameEngine {
             return;
         }
 
+        // Geçen süreyi biriktir (saniye cinsinden)
+        timeSinceStart += deltaTime;
+
         // 1) Dalgayı güncelle
         waveManager.update(deltaTime, enemies, PATH_START_X, PATH_START_Y);
-        logger.log("Dalga güncellendi. Şu anki dalga: " + waveManager.getCurrentWaveNumber());
 
-        // 2) Düşmanları hareket ettir, üs kontrolü
+        if (timeSinceStart - lastWaveLogTime >= 1.0) {
+            lastWaveLogTime = timeSinceStart;
+            logger.log("Dalga güncellendi. Şu anki dalga: " + waveManager.getCurrentWaveNumber());
+        }
+
+        // 2) Üs kontrolü
         for (Enemy e : enemies) {
             e.update(deltaTime);
-
-            if (!e.hasReachedBase() && e.getX() >= PATH_END_X) {
+            
+            if (!e.hasReachedBase() && e.getPathProgress() >= Path2D.getTotalLength()) {
                 e.markAsReachedBase();
                 player.takeDamage(e.getBaseDamage());
                 logger.log("Düşman üsse ulaştı → " + e.getClass().getSimpleName()

@@ -1,0 +1,123 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 1 Ara 2025, 02:10:38
+    Author     : cenkk
+*/
+
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Arial";
+    -fx-background-color: #020617;
+}
+
+/* Üst HUD bar */
+.hbox.top-bar {
+    -fx-background-color: rgba(15,23,42,0.95);
+    -fx-padding: 8 16 8 16;
+    -fx-spacing: 32;
+    -fx-border-color: #111827;
+    -fx-border-width: 0 0 1 0;
+}
+
+.label.hud-label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+/* Alt panel */
+.vbox.bottom-bar {
+    -fx-background-color: rgba(15,23,42,0.95);
+    -fx-padding: 8 16 10 16;
+    -fx-spacing: 6;
+    -fx-border-color: #111827;
+    -fx-border-width: 1 0 0 0;
+}
+
+.flow-pane.bottom-buttons {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+
+.label.info-label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
+}
+
+/* Varsayılan buton stili */
+.button {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-background-insets: 0;
+    -fx-padding: 6 16 6 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #e5e7eb;
+    -fx-background-color: #1f2937;
+    -fx-border-color: #374151;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #111827;
+}
+
+.button:pressed {
+    -fx-background-color: #020617;
+}
+
+/* Kule butonları (primary) */
+.button.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+
+.button.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8);
+}
+
+.button.primary-button:pressed {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Restart / çıkış vb. (secondary/danger) */
+.button.secondary-button {
+    -fx-background-color: #111827;
+    -fx-border-color: #4b5563;
+    -fx-text-fill: #e5e7eb;
+}
+
+.button.secondary-button:hover {
+    -fx-background-color: #020617;
+}
+
+.button.danger-button {
+    -fx-background-color: #b91c1c;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+
+.button.danger-button:hover {
+    -fx-background-color: #991b1b;
+}
+
+/* Menü kutusu */
+.vbox.menu-box {
+    -fx-background-color: rgba(15,23,42,0.88);
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+    -fx-spacing: 16;
+}
+
+.button.menu-button {
+    -fx-pref-width: 220;
+}
+
+/* Disabled görünüm */
+.button:disabled {
+    -fx-opacity: 0.4;
+}

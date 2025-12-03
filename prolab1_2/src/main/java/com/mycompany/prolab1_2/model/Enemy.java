@@ -15,6 +15,9 @@ public abstract class Enemy {
     protected double x;
     protected double y;
 
+    // --- Yol üzerindeki ilerleme (0'dan Path2D toplam uzunluğuna kadar) ---
+    protected double pathProgress;
+
     // --- Can / sağlık ---
     protected double maxHealth;
     protected double currentHealth;
@@ -51,15 +54,23 @@ public abstract class Enemy {
         this.slowed = false;
         this.slowFactor = 1.0;
         this.slowRemainingTime = 0.0;
+
+        this.pathProgress = 0.0;
+        double[] pos = Path2D.getPosition(0.0);
+        this.x = pos[0];
+        this.y = pos[1];
     }
 
-    // Her frame çağrılır, düşmanı ilerletir
+    // Her frame çağrılır, düşmanı yol boyunca ilerletir
     public void update(double deltaTime) {
         double effectiveSpeed = getCurrentSpeed();
-        this.x += effectiveSpeed * deltaTime;
+        this.pathProgress += effectiveSpeed * deltaTime;
+
+        double[] pos = Path2D.getPosition(this.pathProgress);
+        this.x = pos[0];
+        this.y = pos[1];
 
         updateSlowEffect(deltaTime);
-        // Üs kontrolü GameEngine'de yapılacak
     }
 
     public double getCurrentSpeed() {
@@ -117,6 +128,10 @@ public abstract class Enemy {
         return y;
     }
 
+    public double getPathProgress() {
+        return pathProgress;
+    }
+
     public double getMaxHealth() {
         return maxHealth;
     }
@@ -126,6 +141,11 @@ public abstract class Enemy {
     }
 
     public int getRewardMoney() {
+        return rewardMoney;
+    }
+
+    /** GameView için kısaltılmış ödül getter'ı */
+    public int getReward() {
         return rewardMoney;
     }
 
@@ -150,9 +170,9 @@ public abstract class Enemy {
         this.reachedBase = true;
     }
 
+    
     public void setPosition(double startX, double startY) {
         this.x = startX;
         this.y = startY;
     }
 }
-

@@ -4,6 +4,7 @@
  */
 package com.mycompany.prolab1_2;
 import com.mycompany.prolab1_2.ui.GameView;
+import com.mycompany.prolab1_2.ui.MainMenuView;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -23,10 +24,25 @@ public class MainApp extends Application {
     private Stage primaryStage;
 
     @Override
-    public void start(Stage primaryStage) {
-        this.primaryStage = primaryStage;
-        showMainMenu();
-    }
+public void start(Stage stage) {
+
+    MainMenuView menu = new MainMenuView();
+    GameView game = new GameView();
+
+    Scene menuScene = menu.createScene(
+            () -> {   // startGameAction
+                stage.setScene(game.createScene());
+            },
+            () -> {   // exitAction
+                stage.close();
+            }
+    );
+
+    stage.setTitle("Prolab-1 2. Proje - Ağ Savunma Oyunu");
+    stage.setScene(menuScene);
+    stage.show();
+}
+
 
     private void showMainMenu() {
         Label title = new Label("Prolab-I 2. Proje - Ağ Savunma Oyunu");

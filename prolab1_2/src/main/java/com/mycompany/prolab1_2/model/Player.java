@@ -31,10 +31,7 @@ public class Player {
     public boolean canAfford(int amount) {
         return money >= amount;
     }
-
-    /**
-     * amount kadar para harcar, yetmiyorsa false döner ve hiçbir şey yapmaz.
-     */
+    
     public boolean spendMoney(int amount) {
         if (money >= amount) {
             money -= amount;
@@ -42,10 +39,7 @@ public class Player {
         }
         return false;
     }
-
-    /**
-     * Düşman öldüğünde kazanılan parayı eklemek için.
-     */
+    
     public void addMoney(int amount) {
         if (amount > 0) {
             money += amount;
@@ -57,10 +51,7 @@ public class Player {
     public int getHealth() {
         return health;
     }
-
-    /**
-     * Üsse ulaşan her düşman için çağrılacak.
-     */
+    
     public void takeDamage(int damage) {
         health -= damage;
         if (health < 0) {

@@ -15,12 +15,12 @@ public abstract class Tower {
     protected double x;
     protected double y;
 
-    protected double range;         // menzil (örneğin piksel cinsinden)
-    protected double baseDamage;    // kule hasarı
-    protected double fireCooldown;  // iki atış arası süre (saniye)
-    protected double timeSinceLastShot; // son atıştan beri geçen süre
+    protected double range;
+    protected double baseDamage;
+    protected double fireCooldown;
+    protected double timeSinceLastShot;
 
-    protected int cost;             // kule inşa maliyeti (para)
+    protected int cost;
 
     public Tower(double x, double y, double range, double baseDamage,
                  double fireCooldown, int cost) {
@@ -34,13 +34,11 @@ public abstract class Tower {
     }
 
     /**
-     * Her karede GameEngine tarafından çağrılacak.
-     * deltaTime: geçen süre (saniye cinsinden)
+     * Her karede GameEngine tarafından çağrılır.
      */
     public void update(double deltaTime, List<Enemy> enemies) {
         timeSinceLastShot += deltaTime;
 
-        // Cooldown dolduysa ateş etmeyi dene
         if (timeSinceLastShot >= fireCooldown) {
             Enemy target = chooseTarget(enemies);
             if (target != null) {
@@ -52,8 +50,6 @@ public abstract class Tower {
 
     /**
      * Menzil içindeki, üsse en yakın düşmanı seçer.
-     * "Üsse en yakın"ı şu an için X koordinatı en büyük olan düşman olarak yorumluyoruz.
-     * (Yolu ekleyince burayı güncelleyebiliriz.)
      */
     protected Enemy chooseTarget(List<Enemy> enemies) {
         Enemy best = null;
@@ -67,9 +63,7 @@ public abstract class Tower {
                 continue;
             }
 
-            // Şimdilik ilerleme = X koordinatı
             double progress = e.getX();
-
             if (progress > bestProgress) {
                 bestProgress = progress;
                 best = e;
@@ -79,13 +73,12 @@ public abstract class Tower {
     }
 
     /**
-     * Bu kule tipi hedefi nasıl vurur?
-     * (Tek hedef / alan hasarı / yavaşlatma gibi farklar alt sınıflarda.)
+     * Alt sınıflar hedefi nasıl vuracağını belirler (tek hedef / alan hasarı / slow vs.).
      */
     protected abstract void shoot(Enemy target, List<Enemy> allEnemies);
 
     /**
-     * Kule ile düşman arasındaki mesafe menzil içindeyse true döner.
+     * Düşman menzil içinde mi?
      */
     protected boolean isInRange(Enemy enemy) {
         double dx = enemy.getX() - this.x;
@@ -94,7 +87,8 @@ public abstract class Tower {
         return distance <= range;
     }
 
-    // Basit getter'lar (ileride GUI için lazım olacak)
+    // --- Getter'lar ---
+
     public double getX() {
         return x;
     }
@@ -110,5 +104,24 @@ public abstract class Tower {
     public int getCost() {
         return cost;
     }
-}
 
+    /**
+     * Atış efektini göstermek için, kule "yakın zamanda" ateş etti mi?
+     */
+    public boolean hasJustFired() {
+        double effectWindow = Math.min(0.2, fireCooldown / 4.0);
+        return timeSinceLastShot < effectWindow;
+    }
+
+    public double getBaseDamage() {
+        return baseDamage;
+    }
+
+    public double getFireCooldown() {
+        return fireCooldown;
+    }
+
+    public double getTimeSinceLastShot() {
+        return timeSinceLastShot;
+    }
+}

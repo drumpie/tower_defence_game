@@ -37,7 +37,7 @@ public class Wave {
 
         if (timeSinceLastSpawn >= spawnInterval) {
             Enemy e = enemiesToSpawn.get(nextIndex);
-            e.setPosition(startX, startY);
+            // Enemy zaten path'in başlangıcından başlıyor.
             activeEnemies.add(e);
 
             DefenseLogger.getInstance().log("Yeni düşman spawn edildi: " + e.getClass().getSimpleName());
